@@ -1,337 +1,140 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portfolio de Affine Mbemba, développeur web et créateur de jeux vidéo.">
-<title>Affine Mbemba | Développeur</title>
+<meta name="theme-color" content="#090d19">
+<title>AFRICA AI - Assistant intelligent</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-body {
-    font-family: Arial, sans-serif;
-    background: #080d1a;
-    color: white;
-    line-height: 1.7;
-}
-header {
-    background: #101a2d;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #263751;
-}
-.logo {
-    color: #38bdf8;
-    font-size: 23px;
-    font-weight: bold;
-}
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-nav a {
-    color: white;
-    text-decoration: none;
-}
-nav a:hover {
-    color: #38bdf8;
-}
-section {
-    padding: 85px 8%;
-    max-width: 1150px;
-    margin: auto;
-}
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-.profile {
-    width: 145px;
-    height: 145px;
-    border-radius: 50%;
-    background: linear-gradient(135deg,#2563eb,#38bdf8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 48px;
-    font-weight: bold;
-    border: 5px solid #263751;
-    margin-bottom: 25px;
-    box-shadow: 0 0 35px #2563eb55;
-    overflow: hidden;
-}
-/* Pour ajouter une photo :
-   remplace les initiales AM par une image */
-.profile img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-.hero h1 {
-    font-size: 45px;
-    color: #38bdf8;
-}
-.hero h2 {
-    font-size: 24px;
-    margin: 15px 0;
-}
-.hero p {
-    color: #cbd5e1;
-    font-size: 18px;
-}
-.btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 13px 27px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    border-radius: 9px;
-    transition: 0.3s;
-}
-.btn:hover {
-    background: #0284c7;
-    transform: translateY(-4px);
-}
-h2.section-title {
-    color: #38bdf8;
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-.card {
-    background: #142036;
-    border: 1px solid #263751;
-    padding: 25px;
-    border-radius: 14px;
-    margin-bottom: 22px;
-    transition: 0.3s;
-}
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #38bdf8;
-}
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-.skills span {
-    background: #1e3a5f;
-    padding: 10px 18px;
-    border-radius: 8px;
-    color: #bae6fd;
-}
-.project h3 {
-    color: #38bdf8;
-    margin-bottom: 10px;
-    font-size: 23px;
-}
-.project .btn {
-    margin-right: 10px;
-}
-.contact a {
-    color: #38bdf8;
-    text-decoration: none;
-}
-.social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-.whatsapp {
-    background: #15803d;
-}
-.whatsapp:hover {
-    background: #16a34a;
-}
-footer {
-    text-align: center;
-    background: #101a2d;
-    padding: 30px;
-    color: #94a3b8;
-    border-top: 1px solid #263751;
-}
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity 0.7s, transform 0.7s;
-}
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-@media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-    }
-    nav {
-        justify-content: center;
-        gap: 12px;
-        font-size: 13px;
-    }
-    .hero h1 {
-        font-size: 32px;
-    }
-    .hero h2 {
-        font-size: 20px;
-    }
-    section {
-        padding: 60px 7%;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090d19;color:#f5f7ff;min-height:100vh}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252c40}
+.logo{font-size:23px;font-weight:900;color:#9c8cff}
+.logo span{color:#fff}
+.menu{background:#20283b;color:white;border:0;padding:10px 15px;border-radius:10px}
+main{max-width:850px;margin:auto;padding:25px 17px 120px}
+.hero{text-align:center;padding:40px 10px 30px}
+.icon{font-size:48px;margin-bottom:15px}
+h1{font-size:34px;margin-bottom:12px}
+h1 span{color:#a58cff}
+.hero p{color:#a8b0c5;line-height:1.6}
+.badge{display:inline-block;margin-top:18px;padding:8px 14px;background:#1d2940;color:#9cbbff;border-radius:30px;font-size:12px}
+h2{font-size:18px;margin:25px 0 15px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool{background:#151d30;border:1px solid #2c3650;padding:18px;border-radius:15px;color:white;text-align:left;cursor:pointer}
+.tool:active{background:#283653}
+.tool .emoji{font-size:27px;display:block;margin-bottom:12px}
+.tool strong{display:block;margin-bottom:6px}
+.tool small{color:#9da8bf;line-height:1.5}
+.chat{margin-top:28px;background:#121a2b;border:1px solid #303a55;border-radius:18px;padding:16px}
+.chat-title{font-weight:bold;margin-bottom:15px}
+.messages{min-height:100px;max-height:330px;overflow-y:auto}
+.msg{padding:13px;margin:10px 0;border-radius:13px;line-height:1.6;font-size:14px;white-space:pre-wrap}
+.bot{background:#202b42}
+.user{background:#483a82;margin-left:25px}
+.input-area{display:flex;gap:8px;margin-top:12px}
+input{min-width:0;flex:1;padding:14px;border-radius:12px;border:1px solid #39445e;background:#090f1d;color:white;font-size:15px}
+.send{background:#8065ed;color:white;border:0;padding:0 18px;border-radius:12px;font-weight:bold}
+.note{font-size:11px;color:#8994aa;margin-top:10px}
+footer{text-align:center;color:#778198;padding:25px;font-size:12px}
+button{cursor:pointer}
+@media(min-width:650px){.tools{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-    <div class="logo">Affine Mbemba</div>
-    <nav>
-        <a href="#accueil">Accueil</a>
-        <a href="#apropos">À propos</a>
-        <a href="#competences">Compétences</a>
-        <a href="#projets">Projets</a>
-        <a href="#contact">Contact</a>
-    </nav>
+<div class="logo">✦ AFRICA <span>AI</span></div>
+<button class="menu" onclick="showAbout()">À propos</button>
 </header>
-<section class="hero" id="accueil">
-    <div class="profile">AM</div>
-    <h1>Bonjour, je suis Affine Mbemba 👋</h1>
-    <h2>Développeur Web & Créateur de Jeux Vidéo</h2>
-    <p>
-        Bienvenue sur mon portfolio professionnel.
-        Je transforme mes idées en projets numériques.
-    </p>
-    <a href="#projets" class="btn">
-        Découvrir mes projets 🚀
-    </a>
+
+<main>
+<section class="hero">
+<div class="icon">🤖</div>
+<h1>Bienvenue sur <span>AFRICA AI</span></h1>
+<p>Ton assistant intelligent pour apprendre, créer, travailler et développer tes idées partout dans le monde.</p>
+<div class="badge">✦ TON INTELLIGENCE ARTIFICIELLE</div>
 </section>
-<section id="apropos" class="reveal">
-    <h2 class="section-title">👨‍💻 À propos de moi</h2>
-    <div class="card">
-        <p>
-            Je suis Affine Mbemba, développeur en apprentissage
-            et passionné par la technologie, le développement web
-            et la création de jeux vidéo.
-        </p>
-        <br>
-        <p>
-            Mon ambition est de devenir développeur professionnel,
-            créer des applications modernes et développer
-            des jeux vidéo innovants.
-        </p>
-    </div>
+
+<h2>✦ Que veux-tu faire aujourd'hui ?</h2>
+<section class="tools">
+<button class="tool" onclick="choose('Aide-moi à créer une idée de business rentable avec un petit budget.')">
+<span class="emoji">💰</span>
+<strong>Idées business</strong>
+<small>Découvre des idées pour entreprendre.</small>
+</button>
+<button class="tool" onclick="choose('Aide-moi à rédiger un CV professionnel.')">
+<span class="emoji">📝</span>
+<strong>Créer un CV</strong>
+<small>Prépare un CV professionnel.</small>
+</button>
+<button class="tool" onclick="choose('Aide-moi à apprendre une nouvelle compétence.')">
+<span class="emoji">🎓</span>
+<strong>Apprentissage</strong>
+<small>Apprends et développe tes compétences.</small>
+</button>
+<button class="tool" onclick="choose('Traduis un texte du français vers l’anglais.')">
+<span class="emoji">🌍</span>
+<strong>Traduction</strong>
+<small>Communique dans plusieurs langues.</small>
+</button>
+<button class="tool" onclick="choose('Écris une publication professionnelle pour Facebook.')">
+<span class="emoji">📱</span>
+<strong>Réseaux sociaux</strong>
+<small>Prépare tes publications.</small>
+</button>
+<button class="tool" onclick="choose('Aide-moi à créer un projet numérique.')">
+<span class="emoji">🚀</span>
+<strong>Créer un projet</strong>
+<small>Transforme tes idées en projets.</small>
+</button>
 </section>
-<section id="competences" class="reveal">
-    <h2 class="section-title">🚀 Mes compétences</h2>
-    <div class="card skills">
-        <span>HTML5</span>
-        <span>CSS3</span>
-        <span>JavaScript</span>
-        <span>Git</span>
-        <span>GitHub</span>
-        <span>Godot 4</span>
-        <span>Développement Web</span>
-        <span>Création de jeux vidéo</span>
-    </div>
+
+<section class="chat">
+<div class="chat-title">🤖 Discute avec AFRICA AI</div>
+<div class="messages" id="messages">
+<div class="msg bot">Bonjour ! 👋 Je suis AFRICA AI.
+
+Je peux t'aider à réfléchir, rédiger, apprendre et préparer tes projets.
+
+Que souhaites-tu faire ?</div>
+</div>
+<div class="input-area">
+<input id="question" placeholder="Écris ton message..." onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()">Envoyer</button>
+</div>
+<p class="note">Version de démonstration : les réponses ne sont pas encore générées par un véritable moteur IA.</p>
 </section>
-<section id="projets" class="reveal">
-    <h2 class="section-title">🎮 Mes projets</h2>
-    <div class="card project">
-        <h3>🌍 AFRICA RUN</h3>
-        <p>
-            Africa Run est un projet de jeu vidéo 3D en monde ouvert,
-            inspiré des jeux de course et d'aventure.
-            Le projet vise les plateformes Android et iPhone.
-        </p>
-        <p>
-            Technologie : Godot 4.
-        </p>
-        <a href="https://github.com/affinembemba52-oss"
-           class="btn" target="_blank" rel="noopener">
-            Voir mon GitHub
-        </a>
-    </div>
-    <div class="card project">
-        <h3>💻 MON PORTFOLIO</h3>
-        <p>
-            Mon site personnel pour présenter mon parcours,
-            mes compétences et mes réalisations.
-        </p>
-        <a href="https://github.com/affinembemba52-oss/mon-portfolio"
-           class="btn" target="_blank" rel="noopener">
-            Voir le code
-        </a>
-    </div>
-</section>
-<section id="objectifs" class="reveal">
-    <h2 class="section-title">🎯 Mes objectifs</h2>
-    <div class="card">
-        <p>✔ Devenir développeur professionnel.</p>
-        <p>✔ Créer des applications mobiles.</p>
-        <p>✔ Développer des jeux vidéo 3D.</p>
-        <p>✔ Participer à des projets internationaux.</p>
-    </div>
-</section>
-<section id="contact" class="contact reveal">
-    <h2 class="section-title">📩 Me contacter</h2>
-    <div class="card">
-        <p>
-            Email :
-            <a href="mailto:affinembemba52@gmail.com">
-                affinembemba52@gmail.com
-            </a>
-        </p>
-        <p>
-            GitHub :
-            <a href="https://github.com/affinembemba52-oss"
-               target="_blank" rel="noopener">
-                Mon profil GitHub
-            </a>
-        </p>
-        <div class="social">
-            <a class="btn"
-               href="mailto:affinembemba52@gmail.com">
-                Envoyer un email
-            </a>
-            <!-- Remplace NUMERO par ton numéro WhatsApp
-                 au format international, sans le signe + -->
-            <a class="btn whatsapp"
-               href="https://wa.me/243XXXXXXXXX"
-               target="_blank" rel="noopener">
-                WhatsApp
-            </a>
-        </div>
-    </div>
-</section>
-<footer>
-    <p>© 2026 Affine Mbemba</p>
-    <p>Créé avec passion ❤️</p>
-</footer>
+</main>
+
+<footer>AFRICA AI © 2026 · Créé avec ambition en Afrique 🌍</footer>
+
 <script>
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(section => {
-    observer.observe(section);
-});
+function addMessage(text,type){
+const box=document.getElementById('messages');
+const div=document.createElement('div');
+div.className='msg '+type;
+div.textContent=text;
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
+function choose(text){
+document.getElementById('question').value=text;
+send();
+}
+function send(){
+const input=document.getElementById('question');
+const q=input.value.trim();
+if(!q)return;
+addMessage(q,'user');
+input.value='';
+setTimeout(()=>{
+addMessage("Merci pour ta question ! 😊\n\nJe suis actuellement en version de démonstration. Mon véritable moteur d'intelligence artificielle sera bientôt connecté pour te donner des réponses personnalisées.\n\nAFRICA AI grandit avec toi ! 🚀",'bot');
+},500);
+}
+function showAbout(){
+alert("AFRICA AI : une plateforme intelligente conçue pour aider les utilisateurs partout dans le monde.");
+}
 </script>
 </body>
 </html>
