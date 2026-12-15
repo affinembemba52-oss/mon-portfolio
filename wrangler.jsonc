@@ -1,15 +1,10 @@
 
 {
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
-  "name": "africa-ai",
-  "main": "./_worker.js",
+  "name": "mon-portfolio",
   "compatibility_date": "2026-12-14",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
-  },
-  "ai": {
-    "binding": "AI"
+    "directory": "./",
+    "binding": "ASSETS"
   }
 }
