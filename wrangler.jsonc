@@ -4,7 +4,6 @@
   "name": "mon-portfolio",
   "compatibility_date": "2026-12-14",
   "assets": {
-    "directory": "./",
-    "binding": "ASSETS"
+    "directory": "./"
   }
 }
