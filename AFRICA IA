@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080D19">
+<title>AFRICA AI PREMIUM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#f5f7ff;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{height:75px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202e43;background:#0c1423}
+.logo{display:flex;align-items:center;gap:10px}
+.symbol{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#168cf8,#7555f5);display:grid;place-items:center;font-size:25px}
+.logo strong{letter-spacing:1px;font-size:18px}
+.logo small{display:block;color:#8fa6c4;font-size:10px;margin-top:3px}
+.online{color:#51dfa8;font-size:11px}
+main{max-width:760px;margin:auto;padding:25px 17px 130px}
+.hero{text-align:center;padding:40px 5px 25px}
+.orb{width:83px;height:83px;margin:auto;border-radius:27px;background:linear-gradient(135deg,#087cf0,#7653f5);display:grid;place-items:center;font-size:40px;box-shadow:0 10px 40px #176df055}
+h1{font-size:32px;margin:20px 0 8px}
+.hero p{color:#94a3b8;font-size:14px;line-height:1.7}
+.tag{display:inline-block;padding:7px 13px;border:1px solid #29466b;border-radius:30px;color:#74baff;font-size:11px;margin-top:8px}
+h3{font-size:14px;color:#a8b9d2;margin:25px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tool{background:#111d30;border:1px solid #243750;border-radius:16px;padding:16px 12px;color:white;text-align:left;min-height:92px}
+.tool span{display:block;font-size:23px;margin-bottom:10px}
+.tool b{font-size:13px}
+.tool:active{border-color:#299dff}
+#chat{margin-top:20px}
+.message{padding:15px;margin:12px 0;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.user{background:#17375e;margin-left:30px}
+.assistant{background:#111d30;border:1px solid #263750;margin-right:15px}
+.name{font-size:10px;color:#64b4ff;font-weight:bold;margin-bottom:7px}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:14px 14px 24px;background:#080d19;border-top:1px solid #1e2b40}
+.input{max-width:730px;margin:auto;background:#142035;border:1px solid #30435f;border-radius:18px;display:flex;padding:8px;gap:8px;align-items:center}
+textarea{background:transparent;color:white;border:0;outline:0;resize:none;flex:1;padding:11px;font-size:15px;min-width:0;max-height:110px}
+textarea::placeholder{color:#8292aa}
+#send{width:45px;height:45px;border:0;border-radius:14px;background:linear-gradient(135deg,#168cf8,#7555f5);color:white;font-size:23px}
+#send:disabled{opacity:.5}
+.info{text-align:center;color:#75849b;font-size:10px;margin-top:9px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">
+  <div class="symbol">✦</div>
+  <div><strong>AFRICA AI</strong><small>YOUR INTELLIGENT WORLD</small></div>
+ </div>
+ <span class="online">● ONLINE</span>
+</header>
+
+<main>
+ <section class="hero" id="hero">
+  <div class="orb">✦</div>
+  <h1>Bonjour ! 👋</h1>
+  <p>Bienvenue sur AFRICA AI.<br>
+  Votre intelligence artificielle pour apprendre,<br>
+  créer, travailler et réussir.</p>
+  <div class="tag">✧ INTELLIGENCE ARTIFICIELLE PREMIUM</div>
+ </section>
+
+ <h3>QUE SOUHAITEZ-VOUS FAIRE ?</h3>
+ <section class="grid" id="tools">
+  <button class="tool" data-q="Aide-moi à apprendre l'informatique."><span>💻</span><b>Informatique</b></button>
+  <button class="tool" data-q="Aide-moi à créer un CV professionnel."><span>📄</span><b>Créer un CV</b></button>
+  <button class="tool" data-q="Traduis mon texte en anglais."><span>🌍</span><b>Traduction</b></button>
+  <button class="tool" data-q="Donne-moi des idées de business en Afrique."><span>💡</span><b>Business</b></button>
+  <button class="tool" data-q="Aide-moi à écrire une lettre professionnelle."><span>✍️</span><b>Rédaction</b></button>
+  <button class="tool" data-q="Explique-moi comment créer une application mobile."><span>📱</span><b>Applications</b></button>
+ </section>
+ <section id="chat" aria-live="polite"></section>
+</main>
+
+<div class="composer">
+ <div class="input">
+  <textarea id="prompt" rows="1" placeholder="Posez votre question à AFRICA AI..."></textarea>
+  <button id="send" aria-label="Envoyer">↑</button>
+ </div>
+ <div class="info">AFRICA AI PREMIUM · L'intelligence au service de tous</div>
+</div>
+
+<script>
+const promptBox=document.getElementById("prompt");
+const chat=document.getElementById("chat");
+const send=document.getElementById("send");
+let busy=false;
+
+function message(role,text){
+ const div=document.createElement("div");
+ div.className="message "+role;
+ const name=document.createElement("div");
+ name.className="name";
+ name.textContent=role==="user"?"VOUS":"AFRICA AI";
+ const content=document.createElement("div");
+ content.textContent=text;
+ div.append(name,content);
+ chat.appendChild(div);
+ return content;
+}
+
+async function ask(text){
+ text=text.trim();
+ if(!text||busy)return;
+ busy=true;
+ send.disabled=true;
+ document.getElementById("hero").style.display="none";
+ document.getElementById("tools").style.display="none";
+ message("user",text);
+ promptBox.value="";
+ const answer=message("assistant","Connexion au serveur AFRICA AI...");
+ try{
+  const r=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:text})
+  });
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||"Erreur serveur");
+  answer.textContent=data.reply;
+ }catch(e){
+  answer.textContent="Le serveur IA n'est pas encore connecté. Notre interface est prête. La prochaine étape consiste à connecter le moteur Gemini.";
+ }finally{
+  busy=false;
+  send.disabled=false;
+ }
+}
+send.onclick=()=>ask(promptBox.value);
+promptBox.onkeydown=e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  ask(promptBox.value);
+ }
+};
+document.querySelectorAll("[data-q]").forEach(b=>{
+ b.onclick=()=>ask(b.dataset.q);
+});
+</script>
+</body>
+</html>
